@@ -1,0 +1,35 @@
+{
+  "manifest_version": 2,
+  "name": "LiveCue",
+  "version": "1.1.0",
+  "description": "Low-overhead live caption overlay embedded in the Twitch player, backed by a local Whisper WebSocket server.",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "tabs",
+    "*://*.twitch.tv/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "livecue@local.dev",
+      "strict_min_version": "109.0"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.twitch.tv/*"
+      ],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    "pcm-worklet.js"
+  ]
+}

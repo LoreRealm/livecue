@@ -1,0 +1,113 @@
+#lc-caption-box {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999999;
+  max-width: min(76vw, 920px);
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 12, 16, 0.88);
+  backdrop-filter: blur(6px);
+  color: #f7f7f9;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  contain: layout style;
+  will-change: contents;
+}
+
+.lc-player-scoped-caption {
+  position: absolute !important;
+  bottom: 68px !important;
+}
+
+#lc-controls {
+  position: fixed;
+  bottom: 48px;
+  right: 20px;
+  z-index: 999999;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(17, 17, 21, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  contain: layout style;
+}
+
+#lc-controls.lc-in-player {
+  position: static !important;
+  bottom: auto !important;
+  right: auto !important;
+  z-index: 50 !important;
+  margin-right: 8px;
+  align-self: center;
+  background: rgba(17, 17, 21, 0.72);
+}
+
+.lc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #adadb8;
+  user-select: none;
+}
+
+.lc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #71717a;
+}
+
+.lc-status-pill[data-state="listening"] .lc-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+.lc-status-pill[data-state="connecting"] .lc-dot {
+  background: #f59e0b;
+}
+
+.lc-status-pill[data-state="error"] .lc-dot {
+  background: #ef4444;
+}
+
+.lc-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(31, 31, 36, 0.94);
+  color: #efeff1;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.lc-btn:hover {
+  background: rgba(50, 50, 58, 0.98);
+  border-color: rgba(169, 112, 255, 0.65);
+}
+
+.lc-btn.lc-active {
+  background: rgba(145, 71, 255, 0.9);
+  border-color: rgba(191, 148, 255, 0.85);
+  color: #ffffff;
+}
