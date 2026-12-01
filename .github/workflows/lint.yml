@@ -1,0 +1,25 @@
+name: Lint and Diagnose
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_run:
+    workflows: ["Release"]
+    types:
+      - completed
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  lint:
+    if: github.event_name != 'workflow_run'
+    uses: LoreRealm/workflow-backups/.github/workflows/megalinter.yml@main
+
+  diagnose:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+    uses: LoreRealm/workflow-backups/.github/workflows/diagnose-failure.yml@main
