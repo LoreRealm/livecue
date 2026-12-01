@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.class
+.pytest_cache/
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.DS_Store
+Thumbs.db
+server/run_host.bat
+server/twitch_live_captions_host.json
