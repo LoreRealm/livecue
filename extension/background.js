@@ -1,39 +1,44 @@
+const DEFAULT_SETTINGS = {
+  wsUrl: "ws://127.0.0.1:8765",
+  autoStartCaptions: true,
+  keepInsidePlayer: true,
+  showIdleCaptions: true,
+  captionFontSize: 20,
+  captionBottomOffset: 104
+};
+
 const NATIVE_HOST_NAME = "twitch_live_captions_host";
 
-browser.runtime.onMessage.addListener((message) => {
-  if (!message || typeof message.type !== "string") {
-    return undefined;
-  }
+browser.runtime.onInstalled.addListener(async (details) => {
+  try {
+    const existing = await browser.storage.local.get(DEFAULT_SETTINGS);
+    const merged = { ...DEFAULT_SETTINGS, ...(existing || {}) };
+    if (details && details.reason === "install") {
+      merged.autoStartCaptions = true;
+    }
+    await browser.storage.local.set(merged);
+    if (details && details.reason === "install" && browser.runtime.openOptionsPage) {
+      await browser.runtime.openOptionsPage();
+    }
+  } catch (_) {}
+});
 
-  if (message.type === "ENSURE_WHISPER_SERVER") {
+browser.runtime.onMessage.addListener((message) => {
+  if (!message || message.type !== "ENSURE_WHISPER_SERVER") {
+    return Promise.resolve({ ok: false, ignored: true });
+  }
+  if (!browser.runtime.sendNativeMessage) {
+    return Promise.resolve({ ok: false, reason: "nativeMessaging unavailable" });
+  }
+  try {
     return browser.runtime
       .sendNativeMessage(NATIVE_HOST_NAME, {
         action: "ensure_server",
-        wsUrl: message.wsUrl || "ws://127.0.0.1:8765"
+        wsUrl: message.wsUrl || DEFAULT_SETTINGS.wsUrl
       })
-      .then((response) => response || { ok: true })
-      .catch((err) => ({
-        ok: false,
-        error: err && err.message ? err.message : String(err)
-      }));
+      .then((resp) => ({ ok: true, response: resp }))
+      .catch((err) => ({ ok: false, error: err && err.message ? err.message : String(err) }));
+  } catch (err) {
+    return Promise.resolve({ ok: false, error: err && err.message ? err.message : String(err) });
   }
-
-  if (message.type === "GET_ACTIVE_TAB_INFO") {
-    return browser.tabs
-      .query({ active: true, currentWindow: true })
-      .then((tabs) => {
-        const tab = tabs && tabs[0];
-        return {
-          ok: true,
-          tabId: tab ? tab.id : null,
-          supportsCaptureTab: typeof browser.tabs.captureTab === "function"
-        };
-      })
-      .catch((err) => ({
-        ok: false,
-        error: err && err.message ? err.message : String(err)
-      }));
-  }
-
-  return undefined;
 });
