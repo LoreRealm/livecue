@@ -15,6 +15,7 @@ OVERLAP_BYTES = int(SAMPLE_RATE * BYTES_PER_SAMPLE * OVERLAP_SECONDS)
 MODEL_SIZE = os.environ.get("WHISPER_MODEL", "tiny")
 DEVICE = os.environ.get("WHISPER_DEVICE", "cpu")
 COMPUTE_TYPE = os.environ.get("WHISPER_COMPUTE_TYPE", "int8")
+INITIAL_PROMPT = os.environ.get("WHISPER_INITIAL_PROMPT", "").strip() or None
 
 app = FastAPI()
 model = WhisperModel(MODEL_SIZE, device=DEVICE, compute_type=COMPUTE_TYPE)
@@ -36,6 +37,7 @@ def transcribe_pcm_int16(pcm_bytes: bytes) -> str:
         vad_filter=True,
         beam_size=1,
         condition_on_previous_text=False,
+        initial_prompt=INITIAL_PROMPT,
     )
     return " ".join(seg.text.strip() for seg in segments if seg.text.strip()).strip()
 
