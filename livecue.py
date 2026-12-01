@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SERVER_DIR = ROOT / "server"
+WGPU_DIR = ROOT / "server-wgpu"
 EXT_DIR = ROOT / "extension"
 HOST_NAME = "twitch_live_captions_host"
 EXT_ID = "livecue@local.dev"
@@ -61,7 +62,7 @@ def register_native_host():
         print(f"Registered native messaging host: {manifest_path}")
 
 
-def run_server(
+def run_whisper_server(
     host: str,
     port: int,
     model: str,
@@ -76,12 +77,23 @@ def run_server(
     if initial_prompt:
         env["WHISPER_INITIAL_PROMPT"] = initial_prompt
     print(
-        f"Starting LiveCue server on ws://{host}:{port} "
+        f"Starting LiveCue faster-whisper server on ws://{host}:{port} "
         f"(model={env['WHISPER_MODEL']}, device={env['WHISPER_DEVICE']}, compute={env['WHISPER_COMPUTE_TYPE']})..."
     )
     subprocess.run(
         [sys.executable, "-m", "uvicorn", "server:app", "--host", host, "--port", str(port)],
         cwd=str(SERVER_DIR),
+        env=env,
+        check=True,
+    )
+
+
+def run_wgpu_server(host: str, port: int):
+    env = os.environ.copy()
+    env["LIVECUE_WGPU_ADDR"] = f"{host}:{port}"
+    print(f"Starting LiveCue wgpu server on ws://{host}:{port}...")
+    subprocess.run(
+        ["cargo", "run", "--manifest-path", str(WGPU_DIR / "Cargo.toml")],
         env=env,
         check=True,
     )
@@ -101,6 +113,7 @@ def main():
     parser.add_argument("--install", action="store_true", help="Install required Python packages")
     parser.add_argument("--register-host", action="store_true", help="Register Firefox native messaging host")
     parser.add_argument("--pack-amo", action="store_true", help="Build extension-only zip for Mozilla Add-ons (AMO)")
+    parser.add_argument("--backend", choices=["whisper", "wgpu"], default="whisper", help="Transcription backend")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--model", default="tiny")
@@ -124,7 +137,10 @@ def main():
         package_amo(ROOT / "dist" / "livecue-firefox-amo.zip")
         did_action = True
     if not did_action:
-        run_server(args.host, args.port, args.model, device, compute_type, args.prompt)
+        if args.backend == "wgpu":
+            run_wgpu_server(args.host, args.port)
+        else:
+            run_whisper_server(args.host, args.port, args.model, device, compute_type, args.prompt)
 
 
 if __name__ == "__main__":

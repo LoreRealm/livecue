@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LiveCue Options & Settings</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e0e12;
+      --panel: #181820;
+      --border: #2c2c38;
+      --text: #f3f3f7;
+      --muted: #a1a1b2;
+      --accent: #9147ff;
+      --accent-hover: #a970ff;
+      --ok: #22c55e;
+    }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    p.sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .field {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    label.title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    span.hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input[type="text"],
+    input[type="number"] {
+      background: #101016;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #242430;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+    #status-msg {
+      font-size: 12px;
+      color: var(--ok);
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>LiveCue Settings</h1>
+    <p class="sub">Configure default caption behavior, player anchoring, and Whisper WebSocket endpoint.</p>
+
+    <div class="field row">
+      <div>
+        <label class="title" for="autoStartCaptions">Enable captions automatically by default</label><br />
+        <span class="hint">Automatically starts live audio capture and captions when a stream or VOD plays.</span>
+      </div>
+      <input id="autoStartCaptions" type="checkbox" />
+    </div>
+
+    <div class="field row">
+      <div>
+        <label class="title" for="keepInsidePlayer">Keep captions inside player container</label><br />
+        <span class="hint">Anchors the caption overlay to the active player and fullscreen element.</span>
+      </div>
+      <input id="keepInsidePlayer" type="checkbox" />
+    </div>
+
+    <div class="field row">
+      <div>
+        <label class="title" for="showIdleCaptions">Show caption box when idle</label><br />
+        <span class="hint">Keeps the ready/status caption box visible before captions start.</span>
+      </div>
+      <input id="showIdleCaptions" type="checkbox" />
+    </div>
+
+    <div class="field">
+      <label class="title" for="wsUrl">Whisper WebSocket URL</label>
+      <span class="hint">Local Python or Rust wgpu WebSocket server address.</span>
+      <input id="wsUrl" type="text" placeholder="ws://127.0.0.1:8765" />
+    </div>
+
+    <div class="field row">
+      <div>
+        <label class="title" for="captionFontSize">Caption font size (px)</label><br />
+        <span class="hint">Between 14px and 42px.</span>
+      </div>
+      <input id="captionFontSize" type="number" min="14" max="42" step="1" />
+    </div>
+
+    <div class="field row">
+      <div>
+        <label class="title" for="captionBottomOffset">Caption bottom offset (px)</label><br />
+        <span class="hint">Distance above the bottom of the player (24px to 260px).</span>
+      </div>
+      <input id="captionBottomOffset" type="number" min="24" max="260" step="2" />
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn" class="primary" type="button">Save Settings</button>
+      <button id="resetBtn" type="button">Reset Defaults</button>
+      <span id="status-msg" aria-live="polite"></span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
