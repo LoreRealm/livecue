@@ -31,7 +31,7 @@ jobs:
         run: python livecue.py --pack-amo
 
       - name: Upload AMO extension artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: livecue-firefox-amo
           path: dist/livecue-firefox-amo.zip
