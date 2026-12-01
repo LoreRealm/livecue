@@ -20,17 +20,6 @@ Low-overhead live caption overlay embedded directly in the Twitch video player f
 3. **Start captioning on Twitch:**
    - Open any Twitch stream, look for the **LiveCue** status badge + **Start Captions** / **WS URL** buttons in the player controls, and click **Start Captions**.
 
-## Push to Git
-```bash
-python livecue.py --git-init
-git remote add origin <YOUR_GIT_REMOTE_URL>
-git push -u origin main
-```
-
-## Packaging for Mozilla Add-ons (AMO)
-- Run `python livecue.py --pack-amo` to build `dist/livecue-firefox-amo.zip` containing only `extension/` files with readable, unminified source code.
-- End users still need the local Python server installed (or a reachable WebSocket server) since AMO signs the browser add-on rather than hosting Python transcription backends.
-
 ## License & Credits
 - Licensed under the **MIT License** (`LICENSE`).
 - Upstream credits and acknowledgments are listed in `CREDITS.md`.
